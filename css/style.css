@@ -1,0 +1,187 @@
+/* The Olive Ember — Day 6 | Interactive menu filter */
+:root {
+    --color-primary: #263B2F;
+    --color-accent: #C56A45;
+    --color-accent-dark: #984327;
+    --color-accent-light: #F1AE90;
+    --color-neutral: #F7F3EA;
+    --color-paper: #FFFCF6;
+    --color-muted: #586458;
+    --color-rule: #DCD6C9;
+    --content-width: 1120px;
+    --gutter: 1.125rem;
+    --font-family: Arial, Helvetica, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; min-width: 0; background: var(--color-neutral); color: var(--color-primary); font-family: var(--font-family); font-size: 1rem; line-height: 1.6; overflow-wrap: break-word; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+.skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 10; padding: .65rem 1rem; background: var(--color-paper); color: var(--color-primary); transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { display: flex; flex-direction: column; gap: .4rem; padding: .85rem var(--gutter) 0; background: var(--color-primary); color: var(--color-neutral); }
+.brand, .footer-brand { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -.055em; text-decoration: none; }
+.brand span, .footer-brand span { color: var(--color-accent-light); }
+.site-header nav { min-width: 0; }
+.nav-links { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; margin: 0; padding: .15rem 0 .4rem; border-top: 1px solid #5B6D5E; list-style: none; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; font-weight: 700; text-decoration: none; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--color-accent-light); }
+#hero { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3.5rem max(var(--gutter), calc((100% - var(--content-width)) / 2)) 3.75rem; background: var(--color-primary); color: var(--color-neutral); }
+.eyebrow { margin: 0 0 .8rem; color: var(--color-accent-dark); font-size: .72rem; font-weight: 800; letter-spacing: .12em; line-height: 1.4; }
+#hero .eyebrow, .site-footer .eyebrow { color: var(--color-accent-light); }
+#hero h1 { max-width: 100%; margin: 0; font-size: clamp(2.25rem, 10vw, 3rem); line-height: 1.04; letter-spacing: -.055em; }
+#hero h1 em { color: var(--color-accent-light); font-family: Georgia, serif; font-weight: 400; }
+.hero-copy { max-width: 34rem; margin: 1.2rem 0 1.65rem; color: #E8E8DE; }
+.button-link { display: inline-flex; align-items: center; justify-content: center; gap: 1.2rem; min-height: 48px; max-width: 100%; padding: .72rem 1.15rem; border: 1px solid #F1AE90; border-radius: 5px; background: var(--color-accent-dark); color: white; font-weight: 700; text-decoration: none; transition: background 160ms ease, transform 160ms ease; }
+.button-link:hover { background: #78351F; transform: translateY(-2px); }
+.intro-section, .menu-section { width: min(var(--content-width), calc(100% - 2 * var(--gutter))); margin: 0 auto; }
+.intro-section { display: grid; gap: 1rem; padding: 3.25rem 0; border-bottom: 1px solid var(--color-rule); }
+.intro-section h2, .section-heading h2, .footer-intro h2 { margin: 0; font-size: clamp(1.85rem, 7.7vw, 2.5rem); line-height: 1.12; letter-spacing: -.045em; }
+.intro-section > p { align-self: end; max-width: 35rem; margin: 0; color: var(--color-muted); }
+.menu-section { padding: 3.25rem 0 3.75rem; }
+.section-heading { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+.section-heading h2 span { color: var(--color-accent-dark); }
+.section-note { margin: 0; color: var(--color-muted); font-size: .92rem; }
+.menu-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+.menu-card { display: flex; flex-direction: column; min-width: 0; padding: 1.3rem; border: 1px solid #DFD8CB; border-radius: 8px; background: var(--color-paper); box-shadow: 0 5px 18px rgb(38 59 47 / 4%); transition: transform 180ms ease, box-shadow 180ms ease; }
+.card-topline { display: flex; flex-wrap: wrap; margin-bottom: .95rem; }
+.dish-tag { padding: .28rem .55rem; border-radius: 3px; background: #F1E9DD; color: #754432; font-size: .72rem; font-weight: 700; letter-spacing: .07em; }
+.menu-card h3 { margin: 0 0 .6rem; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.025em; }
+.menu-card > p { margin: 0 0 1.15rem; color: var(--color-muted); font-size: 1rem; }
+.card-bottom { display: flex; align-items: baseline; margin-top: auto; padding-top: .85rem; border-top: 1px solid var(--color-rule); }
+.price { margin: 0; color: var(--color-accent-dark); font-size: 1.1rem; font-weight: 800; }
+.site-footer { padding: 2.8rem max(var(--gutter), calc((100% - var(--content-width)) / 2)) 1.2rem; background: var(--color-primary); color: var(--color-neutral); }
+.footer-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; padding-bottom: 2rem; }
+.footer-intro h2 { max-width: 17ch; }
+.footer-intro > p:last-child { max-width: 38ch; margin: .9rem 0 0; color: #E1E7DE; }
+.site-footer h3 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--color-neutral); }
+.footer-hours dl { margin: 0; }
+.footer-hours dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem 1rem; padding: .58rem 0; border-bottom: 1px solid #546858; }
+.footer-hours dt { color: #E1E7DE; }
+.footer-hours dd { margin: 0; font-weight: 700; }
+.footer-contact address { color: #E1E7DE; font-style: normal; }
+.fictional-address { color: #D1D9D0; font-size: .88rem; }
+.footer-contact a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; margin-top: .25rem; color: var(--color-accent-light); overflow-wrap: anywhere; text-underline-offset: .2em; }
+.footer-contact a:hover, .back-top:hover { color: white; }
+.footer-bottom { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; padding-top: 1rem; border-top: 1px solid #546858; }
+.footer-brand { font-size: 1.18rem; }
+.footer-bottom p { margin: 0; color: #D9E0D7; font-size: .85rem; }
+.back-top { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--color-accent-light); font-size: .9rem; font-weight: 700; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+    .menu-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgb(38 59 47 / 9%); }
+}
+/* Tablet: 481–768px. The compact mobile foundation expands to two menu columns. */
+@media (min-width: 481px) {
+    :root { --gutter: 1.5rem; }
+    .site-header { padding: 1rem var(--gutter) .35rem; }
+    .nav-links { gap: 1.8rem; }
+    #hero { padding-block: 4.5rem; }
+    #hero h1 { font-size: clamp(3rem, 8vw, 4.25rem); }
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+    .section-heading { flex-direction: row; align-items: end; justify-content: space-between; }
+    .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-intro { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: row; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1.25rem; }
+}
+/* Desktop: 769px and up. Three-column menu; horizontal header and footer. */
+@media (min-width: 769px) {
+    :root { --gutter: 2rem; }
+    .site-header { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.05rem max(var(--gutter), calc((100% - var(--content-width)) / 2)); }
+    .nav-links { gap: 2rem; padding: 0; border: 0; }
+    #hero { min-height: 420px; padding-block: 5.5rem 5.75rem; }
+    #hero h1 { font-size: clamp(3.7rem, 6vw, 5.2rem); }
+    .hero-copy { font-size: 1.08rem; }
+    .intro-section { grid-template-columns: 1fr .85fr; gap: 3rem; padding-block: 4.25rem; }
+    .intro-section h2, .section-heading h2, .footer-intro h2 { font-size: clamp(2.35rem, 3.6vw, 3.15rem); }
+    .menu-section { padding-block: 4.25rem 4.75rem; }
+    .section-heading { margin-bottom: 1.75rem; }
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .menu-card { padding: 1.45rem; }
+    .site-footer { padding-top: 3.5rem; }
+    .footer-content { grid-template-columns: 1.1fr 1fr 1fr; gap: 2rem; }
+    .footer-intro { grid-column: auto; }
+    .footer-intro h2 { font-size: clamp(1.85rem, 3vw, 2.5rem); }
+    .footer-contact a { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+
+/* Day 6: category controls. The hidden state overrides card flex layout. */
+.menu-filter[hidden],
+.menu-card[hidden] {
+    display: none;
+}
+
+.menu-filter {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    margin-bottom: 1.5rem;
+}
+
+.filter-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+}
+
+.filter-button {
+    min-width: 0;
+    min-height: 44px;
+    padding: .55rem .9rem;
+    border: 1px solid #AEB7A8;
+    border-radius: 6px;
+    background: var(--color-paper);
+    color: var(--color-primary);
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.filter-button:hover {
+    background: #E9E8DE;
+    border-color: var(--color-primary);
+}
+
+/* The accessible pressed state also controls the visual highlight. */
+.filter-button[aria-pressed="true"] {
+    background: var(--color-primary);
+    color: var(--color-paper);
+    border-color: var(--color-primary);
+}
+
+.filter-button:focus-visible {
+    outline: 3px solid var(--color-accent-dark);
+    outline-offset: 3px;
+}
+
+.filter-status {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: .9rem;
+}
+
+@media (min-width: 481px) {
+    .filter-buttons {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .filter-button {
+        min-width: 94px;
+    }
+}
+
+@media (min-width: 769px) {
+    .menu-filter {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

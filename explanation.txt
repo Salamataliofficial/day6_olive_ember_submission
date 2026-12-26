@@ -1,0 +1,9 @@
+Day 6 — Interactive Menu Filter
+
+I added four filter buttons: All, Starters, Mains and Desserts.
+Each menu card has a data-category value, and each button has a matching data-filter value.
+When a button is clicked, the JavaScript compares its selected category with each card and hides the non-matching cards. All displays all six dishes again.
+The active button is highlighted, and the visible dish count updates instantly without reloading the page.
+The filter logic is in js/main.js, separate from HTML and CSS.
+The existing responsive layout, menu items, prices and branding are retained.
+Automated simulated click tests passed for all four filters at least twice. A final live browser check is recommended before submission.
